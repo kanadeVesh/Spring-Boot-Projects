@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: BootIOCProj06-RealtimeDI-MinProject-LayeredApp
+  profiles:
+    active: prod
+---
+spring:
+  config:
+     activate:
+        on-profile: dev
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+    url: jdbc:mysql:///ntspbms916db
+    type: org.apache.commons.dbcp2.BasicDataSource
+---
+spring:
+  config:
+    activate:
+        on-profile: test
+  datasource:
+     driver-class-name: com.mysql.cj.jdbc.Driver
+     username: root
+     password: root
+     url: jdbc:mysql:///ntspbms916db
+     type: com.mchange.v2.c3p0.ComboPooledDataSource
+---
+spring:
+   config:
+     activate:
+       on-profile: uat
+   datasource:
+        driver-class-name: oracle.jdbc.driver.OracleDriver 
+        username: system
+        password: tiger
+        url: jdbc:oracle:thin:@localhost:1521:xe
+        type: oracle.ucp.jdbc.PoolDataSourceImpl
+---
+spring:
+   config:
+     activate:
+        on-profile: prod
+   datasource:
+      driver-class-name: oracle.jdbc.driver.OracleDriver
+      username: system
+      password: tiger
+      url: jdbc:oracle:thin:@localhost:1521:xe

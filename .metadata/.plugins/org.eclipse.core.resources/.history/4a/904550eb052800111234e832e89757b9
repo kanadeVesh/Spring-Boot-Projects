@@ -1,0 +1,10 @@
+package com.nit.entity;
+
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+public class MasterRecord {
+	@Id
+	@GeneratedValue
+	private Long id;
+}
